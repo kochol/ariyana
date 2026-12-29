@@ -142,7 +142,7 @@ void
 String::release() {
     if (nullptr != this->data) {
         #if ARI_HAS_ATOMIC
-        if (1 == this->data->refCount.fetch_sub(1, std::memory_order_relaxed)) {
+        if (1 == this->data->refCount.fetch_sub(1, std::memory_order_acq_rel)) {
         #else
         if (1 == this->data->refCount--) {
         #endif
